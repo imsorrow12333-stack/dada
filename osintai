@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeekNow</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#030303;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+
+    background-size:48px 48px;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+    width:98%;
+    max-width:1400px;
+
+    margin:20px auto;
+
+    background:rgba(10,10,10,.7);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:24px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:10px 25px;
+}
+
+.logo{
+    font-size:34px;
+    font-weight:800;
+}
+
+.nav-links{
+    display:flex;
+    gap:15px;
+}
+
+.nav-links a{
+    color:#8e8e8e;
+    text-decoration:none;
+
+    padding:12px 18px;
+    border-radius:14px;
+    transition:.3s;
+}
+
+.nav-links a.active{
+    background:#171717;
+    color:white;
+}
+
+.nav-links a:hover{
+    color:white;
+}
+
+.right-icons{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.icon{
+    opacity:.8;
+    cursor:pointer;
+}
+
+.login-btn{
+    background:white;
+    color:black;
+    border:none;
+    padding:10px 20px;
+    border-radius:14px;
+    font-weight:700;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    margin-top:40px;
+}
+
+.badge{
+    display:inline-block;
+
+    padding:14px 30px;
+
+    border-radius:999px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:rgba(255,255,255,.03);
+
+    color:#bdbdbd;
+}
+
+/* EYE */
+
+.eye-wrapper{
+    margin-top:50px;
+}
+
+.eye{
+    width:340px;
+    height:220px;
+    margin:auto;
+
+    filter:
+        drop-shadow(0 0 10px white)
+        drop-shadow(0 0 30px white);
+}
+
+.eye svg{
+    width:100%;
+}
+
+.hero h1{
+    margin-top:30px;
+    font-size:22px;
+    font-weight:400;
+    color:#bcbcbc;
+}
+
+.hero p{
+    margin-top:15px;
+    color:#8c8c8c;
+    font-size:18px;
+}
+
+/* CREDITS */
+
+.credits{
+    width:340px;
+
+    margin:35px auto;
+
+    padding:18px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.03);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+
+    font-weight:700;
+}
+
+.coin{
+    color:#ffd700;
+    font-size:24px;
+}
+
+/* SEARCH */
+
+.search-wrapper{
+    width:90%;
+    max-width:900px;
+    margin:40px auto;
+}
+
+.search-box{
+    height:84px;
+
+    border-radius:28px;
+
+    background:rgba(0,0,0,.7);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    display:flex;
+    align-items:center;
+
+    padding:0 20px;
+}
+
+.search-icon{
+    font-size:26px;
+    color:#8e8e8e;
+}
+
+.search-input{
+    flex:1;
+
+    background:none;
+    border:none;
+    outline:none;
+
+    color:white;
+
+    font-size:24px;
+    padding:0 20px;
+}
+
+.search-actions{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.search-btn{
+    width:180px;
+    height:60px;
+
+    border:none;
+    border-radius:18px;
+
+    background:white;
+
+    font-size:28px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.search-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* FILTERS */
+
+.filters{
+    margin-top:25px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.filters span{
+    color:#8e8e8e;
+}
+
+.pill{
+    padding:12px 20px;
+
+    border-radius:999px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:#0f0f0f;
+
+    color:#d1d5db;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.pill:hover{
+    background:#1b1b1b;
+}
+
+/* GLOW */
+
+.glow{
+    position:fixed;
+    width:500px;
+    height:500px;
+
+    background:white;
+    opacity:.03;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    top:150px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.nav-links{
+    display:none;
+}
+
+.search-btn{
+    width:120px;
+    font-size:20px;
+}
+
+.eye{
+    width:260px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="glow"></div>
+
+<nav class="navbar">
+
+<div class="logo">SeekNow</div>
+
+<div class="nav-links">
+<a class="active" href="#">Home</a>
+<a href="#">Features</a>
+<a href="#">Pricing</a>
+<a href="#">About</a>
+<a href="#">Contact</a>
+<a href="#">Network</a>
+<a href="#">ReconAI</a>
+</div>
+
+<div class="right-icons">
+<div class="icon">📄</div>
+<div class="icon">⚙️</div>
+<div class="icon">💬</div>
+<button class="login-btn">Login</button>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="badge">
+Trusted Cybersecurity Platform
+</div>
+
+<div class="eye-wrapper">
+
+<div class="eye">
+
+<svg viewBox="0 0 300 180">
+
+<path
+d="M20 90 Q150 -10 280 90 Q150 190 20 90"
+stroke="white"
+stroke-width="6"
+fill="none"/>
+
+<circle
+cx="150"
+cy="90"
+r="42"
+stroke="white"
+stroke-width="6"
+fill="none"/>
+
+<circle
+cx="145"
+cy="80"
+r="16"
+fill="white"/>
+
+</svg>
+
+</div>
+
+</div>
+
+<h1>
+Detect threats and investigate public information quickly.
+</h1>
+
+<p>
+Helping individuals and organizations monitor their digital footprint.
+</p>
+
+<div class="credits">
+<span class="coin">🪙</span>
+10 / 10 Credits Remaining
+</div>
+
+</section>
+
+<div class="search-wrapper">
+
+<div class="search-box">
+
+<div class="search-icon">🔍</div>
+
+<input
+class="search-input"
+placeholder="Enter username, email, domain, or IP">
+
+<div class="search-actions">
+
+<div>⚙️</div>
+
+<button class="search-btn">
+Search →
+</button>
+
+</div>
+
+</div>
+
+<div class="filters">
+
+<span>Search type:</span>
+
+<div class="pill">✉ Email</div>
+<div class="pill">@ Username</div>
+<div class="pill">💬 Discord ID</div>
+<div class="pill">🌐 IP</div>
+<div class="pill">📞 Phone</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.querySelector(".search-btn")
+.addEventListener("click", () => {
+
+const value =
+document.querySelector(".search-input").value;
+
+if(!value){
+    alert("Enter a search term");
+    return;
+}
+
+alert("Search for: " + value);
+
+});
+
+</script>
+
+</body>
+</html>
